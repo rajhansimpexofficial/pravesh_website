@@ -3,36 +3,36 @@ Rajhans Impex • Heritage website
 Open index.html in a browser. Keep the HTML files and the assets folder
 together. The site can also run on a static web host without a build step.
 
-Cloudflare Pages
-  In Workers & Pages, choose Pages and import the GitHub repository.
-  Use these settings for Git deployments.
+Cloudflare Workers (current deployment)
+  In Workers & Pages, open pravesh-website and go to Settings > Builds.
+  The connected Git repository uses these settings.
 
-  Project name            pravesh-website (match "name" in wrangler.jsonc)
+  Worker name             pravesh-website
   Production branch       main
-  Framework preset        None
-  Root directory          Leave blank (repository root)
+  Root directory          /
   Build command           sh build.sh
-  Build output directory  dist
+  Deploy command          npx wrangler deploy
 
-  No package install or environment variables are needed. The script
-  recreates dist/ with just the HTML, assets and health.txt. It rewrites
-  internal page links in the published copy to avoid redirecting each
-  visit from /about.html to /about. Edit the originals, never dist/.
-  Pages serves 404.html for missing paths.
+  The build recreates dist/ with the HTML, assets and health.txt.
+  It changes internal links from /about.html to /about and so on.
+  Edit the original files, never dist/. Wrangler serves dist/ as static
+  assets and returns 404.html for missing paths. No server code is needed.
 
-  To preview with Wrangler and a supported Node.js version, run
+  To check the deployment locally without publishing, run
     sh build.sh
-    npx wrangler@4 pages dev
+    npx wrangler@4 deploy --dry-run
+    npx wrangler@4 dev
 
-  Git deployments run automatically on push. For a manual upload to
-  the configured Pages project, run
-    sh build.sh
-    npx wrangler@4 pages deploy
+Cloudflare Pages (alternative)
+  For a separate Pages project, choose framework preset None, build
+  command sh build.sh and output directory dist at the repository root.
+  Pages publishes the output automatically. The root wrangler.jsonc
+  configures Workers. For a local Pages preview after building, run
+    npx wrangler@4 pages dev dist
 
 Search visibility
   The 14 content pages allow indexing and link discovery by default.
-  Only 404.html requests noindex. Cloudflare Pages also adds a noindex
-  header to preview deployments automatically.
+  Only 404.html requests noindex.
 
 Pages
   index.html      Home, slider, client logos, credentials and product catalog
